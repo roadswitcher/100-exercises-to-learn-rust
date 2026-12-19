@@ -20,6 +20,13 @@ pub struct Order {
 
 impl Order {
     pub fn new(product_name: String, quantity: u32, unit_price: u32) -> Order {
+        if product_name.is_empty() || quantity <= 0 || unit_price <= 0 {
+            panic!("error")
+        }
+        if product_name.len() > 300 {
+            panic!("boom");
+        }
+
         Order {
             product_name,
             quantity,
@@ -39,5 +46,20 @@ impl Order {
 
     pub fn total(&self) -> u32 {
         &self.quantity * &self.unit_price
+    }
+
+    pub fn set_quantity(&mut self, quantity: u32) {
+        if quantity > 0 {
+            self.quantity = quantity;
+        }
+        // panic!("quantity must be greater than zero");
+    }
+
+    pub fn set_unit_price(&mut self, price: u32) {
+        self.unit_price = price;
+    }
+
+    pub fn set_product_name(&mut self, name: String) {
+        self.product_name = name;
     }
 }
